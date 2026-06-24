@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Driver Alert Dial — openpilot concept</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="title">
+    <h1>Driver Alert Dial — openpilot driving-confidence concept</h1>
+    <p>Ball <b>color</b> = how confident openpilot is · ball <b>position</b> = which control limit it is running out of</p>
+  </header>
+
+  <div id="stage">
+    <canvas id="scene"></canvas>
+  </div>
+
+  <section id="controls">
+    <div class="ctl-head">
+      <span class="lbl">Director's controls — not part of the car UI</span>
+      <span class="keys">keys: <b>1–5</b> scenarios · <b>space</b> engage · <b>L</b> legend · <b>H</b> hide panel</span>
+    </div>
+
+    <div class="row">
+      <div class="scenarios" id="scenarios"></div>
+      <button class="tog" id="engageBtn" data-on="true">openpilot ENGAGED</button>
+    </div>
+
+    <div class="sliders">
+      <div class="slider">
+        <div class="top"><b>Confidence</b><span id="vConf">100%</span></div>
+        <input id="sConf" type="range" min="0" max="100" value="100" />
+        <div class="ends"><span>failing</span><span>reliable</span></div>
+      </div>
+      <div class="slider">
+        <div class="top"><b>Steering headroom</b><span id="vSteer">0</span></div>
+        <input id="sSteer" type="range" min="-100" max="100" value="0" />
+        <div class="ends"><span>◄ out of left torque</span><span>out of right torque ►</span></div>
+      </div>
+      <div class="slider">
+        <div class="top"><b>Longitudinal headroom</b><span id="vLong">0</span></div>
+        <input id="sLong" type="range" min="-100" max="100" value="0" />
+        <div class="ends"><span>accel limit (ball ▼)</span><span>brake limit (ball ▲)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="dad.js"></script>
+</body>
+</html>
